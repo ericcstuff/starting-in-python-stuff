@@ -1,0 +1,9 @@
+ram_used: float = 90.0
+cpu_used: float = 75.0
+
+if cpu_used >= 85.0 or ram_used >= 90.0:
+    print("CRITICAL: Server collapsed")
+elif cpu_used >= 75.0 or ram_used >= 75.0:
+    print("WARNING: Degraded performance")
+else:
+    print("SYSTEM OK")
