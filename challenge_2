@@ -1,0 +1,16 @@
+#Limpieza de logs y detección de actividades sospechosas(ejemplo).
+logs_brutos = [
+    "2026-07-11 08:00:00 | IP: 192.168.1.10 | USER: root | STATUS: FAILED",
+    "2026-07-11 08:01:05 | IP: 192.168.1.20 | USER: user1 | STATUS: SUCCESS",
+    "2026-07-11 08:02:10 | IP: 192.168.1.10 | USER: root | STATUS: FAILED",
+    "2026-07-11 08:03:15 | IP: 192.168.1.30 | USER: admin | STATUS: FAILED",
+    "2026-07-11 08:04:20 | IP: 192.168.1.10 | USER: root | STATUS: FAILED",
+    "2026-07-11 08:05:00 | IP: 192.168.1.20 | USER: user1 | STATUS: SUCCESS"
+]
+#Unicamente queremos los failed
+logs_fallidos = [linea for linea in logs_brutos if "FAILED" in linea]
+#Quitar repeticiones
+logs_fallidos_unicos = set(logs_fallidos)
+
+print("Alertas:")
+print(logs_fallidos_unicos)
